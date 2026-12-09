@@ -32,7 +32,7 @@ jobs:
         run: ruff check .
       - name: Run Bandit SAST scan
         working-directory: backend
-        run: bandit -r apps config -ll -x apps/*/migrations
+        run: bandit -r apps config -ll -x "apps/*/migrations"
       - name: Check for accidental secrets in repo
         run: |
           if grep -rnE "ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}" . --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=.venv; then
