@@ -44,6 +44,7 @@ frontend/coverage/
 frontend/playwright-report/
 frontend/test-results/
 *.local
+*.tsbuildinfo
 
 # Environment & Secrets
 .env
