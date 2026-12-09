@@ -1,0 +1,36 @@
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+exclude = [
+    ".venv",
+    "venv",
+    "*/migrations/*",
+    "__pycache__",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S"]
+ignore = [
+    "S101",  # Allow assert in tests
+    "B008",  # Allow function calls in defaults
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S105", "S106", "S107", "S108"]
+"apps/**/tests/*" = ["S105", "S106", "S107", "S108"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+disallow_untyped_defs = false
+check_untyped_defs = true
+plugins = ["mypy_django_plugin.main", "mypy_drf_plugin.main"]
+disable_error_code = ["var-annotated", "attr-defined", "union-attr", "assignment", "import-untyped"]
+exclude = ["migrations/", ".venv/", "tests/"]
+
+[tool.django-stubs]
+django_settings_module = "config.settings.testing"
+
+[tool.bandit]
+exclude_dirs = [".venv", "tests", "apps/*/migrations"]
+skips = ["B101"]

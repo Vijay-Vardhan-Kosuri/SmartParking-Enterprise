@@ -1,0 +1,256 @@
+"""
+Shared Git/GitHub automation engine for SmartParking two-developer workflow.
+Targets `main` directly via feature branches (`feature/developer-1-*` / `feature/developer-2-*`).
+Never hardcodes personal access tokens; relies on `gh auth status` or `GITHUB_TOKEN` env var.
+"""
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+@dataclass
+class AutomationConfig:
+    developer_id: str
+    manifest_path: Path
+    branch_prefix: str
+    base_branch: str = "main"
+    dry_run: bool = False
+    max_tasks: int = 1
+
+
+def run_cmd(
+    cmd: list[str],
+    *,
+    cwd: Path = ROOT,
+    check: bool = True,
+    capture: bool = True,
+) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        cmd,
+        cwd=str(cwd),
+        text=True,
+        capture_output=capture,
+        check=check,
+    )
+
+
+def verify_prerequisites(config: AutomationConfig) -> dict[str, Any]:
+    """Verify git, gh CLI, authentication, repo status, and remote."""
+    if not shutil.which("git"):
+        raise RuntimeError("Git is not installed or not on PATH.")
+    git_version = run_cmd(["git", "--version"]).stdout.strip()
+
+    status_out = run_cmd(["git", "status", "--porcelain"]).stdout.strip()
+    branch_proc = run_cmd(["git", "rev-parse", "--abbrev-ref", "HEAD"], check=False)
+    current_branch = branch_proc.stdout.strip() if branch_proc.returncode == 0 else "main"
+
+    gh_available = shutil.which("gh") is not None
+    gh_authenticated = False
+    if gh_available:
+        auth_proc = run_cmd(["gh", "auth", "status"], check=False)
+        gh_authenticated = auth_proc.returncode == 0
+    elif os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN"):
+        gh_authenticated = True
+
+    if not gh_authenticated and not config.dry_run:
+        raise RuntimeError(
+            "GitHub authentication not found. Run `gh auth login` or set GITHUB_TOKEN in your environment."
+        )
+
+    remote_proc = run_cmd(["git", "remote", "-v"], check=False)
+    remotes = [line.strip() for line in remote_proc.stdout.splitlines() if line.strip()]
+    if not remotes and not config.dry_run:
+        raise RuntimeError("No Git remote configured. Add 'origin' before pushing.")
+
+    return {
+        "git_version": git_version,
+        "current_branch": current_branch,
+        "working_tree_clean": status_out == "",
+        "gh_available": gh_available,
+        "gh_authenticated": gh_authenticated,
+        "remotes": remotes,
+    }
+
+
+def load_manifest(path: Path) -> list[dict[str, Any]]:
+    if not path.exists():
+        raise FileNotFoundError(f"Task manifest not found: {path}")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def save_manifest(path: Path, tasks: list[dict[str, Any]]) -> None:
+    path.write_text(json.dumps(tasks, indent=2) + "\n", encoding="utf-8")
+
+
+def run_quality_gates(task: dict[str, Any], dry_run: bool) -> dict[str, bool]:
+    """Run tests, formatting/lint, and security checks for assigned task."""
+    if dry_run:
+        return {"tests": True, "lint": True, "security": True}
+
+    results = {"tests": False, "lint": False, "security": False}
+    backend_dir = ROOT / "backend"
+    frontend_dir = ROOT / "frontend"
+    python_exe = backend_dir / ".venv" / "Scripts" / "python.exe"
+    if not python_exe.exists():
+        python_exe = Path(sys.executable)
+
+    test_cmd = task.get("test_command")
+    if test_cmd:
+        proc = run_cmd(test_cmd.split(), cwd=backend_dir, check=False)
+        results["tests"] = proc.returncode == 0
+    else:
+        results["tests"] = True
+
+    ruff_proc = run_cmd([str(python_exe), "-m", "ruff", "check", "."], cwd=backend_dir, check=False)
+    eslint_proc = run_cmd(["npm.cmd" if os.name == "nt" else "npm", "run", "lint"], cwd=frontend_dir, check=False)
+    results["lint"] = ruff_proc.returncode == 0 and eslint_proc.returncode == 0
+
+    bandit_proc = run_cmd(
+        [str(python_exe), "-m", "bandit", "-r", "apps", "config", "-ll", "-x", "apps/*/migrations"],
+        cwd=backend_dir,
+        check=False,
+    )
+    results["security"] = bandit_proc.returncode == 0
+    return results
+
+
+def ensure_feature_branch(branch_name: str, base_branch: str, dry_run: bool) -> None:
+    if dry_run:
+        return
+    run_cmd(["git", "checkout", base_branch])
+    run_cmd(["git", "pull", "--ff-only", "origin", base_branch], check=False)
+    existing = run_cmd(["git", "branch", "--list", branch_name]).stdout.strip()
+    if existing:
+        run_cmd(["git", "checkout", branch_name])
+    else:
+        run_cmd(["git", "checkout", "-b", branch_name])
+
+
+def commit_and_push_task(task: dict[str, Any], dry_run: bool) -> bool:
+    files = task.get("files", [])
+    if dry_run:
+        return True
+    for file_path in files:
+        if (ROOT / file_path).exists():
+            run_cmd(["git", "add", file_path])
+    staged = run_cmd(["git", "diff", "--cached", "--name-only"]).stdout.strip()
+    if not staged:
+        return False
+    run_cmd(["git", "commit", "-m", task["commit_message"]])
+    run_cmd(["git", "push", "-u", "origin", task["branch"]])
+    return True
+
+
+def create_or_reuse_pr(task: dict[str, Any], base_branch: str, dry_run: bool) -> str | None:
+    if dry_run:
+        return "DRY-RUN-PR"
+    existing = run_cmd(
+        ["gh", "pr", "list", "--head", task["branch"], "--base", base_branch, "--json", "url"],
+        check=False,
+    )
+    if existing.returncode == 0 and existing.stdout.strip():
+        items = json.loads(existing.stdout)
+        if items:
+            return items[0]["url"]
+
+    body = (
+        f"## {task['pr_title']}\n\n"
+        f"- **Task ID**: `{task['id']}`\n"
+        f"- **Developer**: `{task['developer']}`\n"
+        f"- **Feature**: {task['feature']}\n"
+        f"- **Test Verification**: `{task.get('test_command', 'N/A')}`\n"
+    )
+    pr_proc = run_cmd(
+        [
+            "gh",
+            "pr",
+            "create",
+            "--base",
+            base_branch,
+            "--head",
+            task["branch"],
+            "--title",
+            task["pr_title"],
+            "--body",
+            body,
+        ]
+    )
+    return pr_proc.stdout.strip()
+
+
+def wait_for_checks_and_merge(branch_name: str, base_branch: str, dry_run: bool) -> bool:
+    if dry_run:
+        return True
+    for _ in range(30):
+        checks = run_cmd(["gh", "pr", "checks", branch_name], check=False)
+        if checks.returncode == 0:
+            merge = run_cmd(["gh", "pr", "merge", branch_name, "--squash", "--delete-branch"], check=False)
+            if merge.returncode == 0:
+                run_cmd(["git", "checkout", base_branch])
+                run_cmd(["git", "pull", "--ff-only", "origin", base_branch], check=False)
+                return True
+            return False
+        time.sleep(10)
+    return False
+
+
+def execute_developer_workflow(config: AutomationConfig) -> dict[str, Any]:
+    prereqs = verify_prerequisites(config)
+    tasks = load_manifest(config.manifest_path)
+    pending = [t for t in tasks if t.get("status") != "completed"][: config.max_tasks]
+    executed: list[dict[str, Any]] = []
+
+    for task in pending:
+        branch = task["branch"]
+        if not branch.startswith(config.branch_prefix):
+            raise ValueError(f"Task {task['id']} branch {branch} violates prefix {config.branch_prefix}")
+
+        ensure_feature_branch(branch, config.base_branch, config.dry_run)
+        gates = run_quality_gates(task, config.dry_run)
+        if not all(gates.values()):
+            executed.append({"task_id": task["id"], "status": "gates_failed", "gates": gates})
+            continue
+
+        committed = commit_and_push_task(task, config.dry_run)
+        pr_url = create_or_reuse_pr(task, config.base_branch, config.dry_run) if committed else None
+        merged = (
+            wait_for_checks_and_merge(branch, config.base_branch, config.dry_run)
+            if pr_url
+            else False
+        )
+        if not config.dry_run and merged:
+            task["status"] = "completed"
+            save_manifest(config.manifest_path, tasks)
+
+        executed.append(
+            {
+                "task_id": task["id"],
+                "branch": branch,
+                "gates": gates,
+                "pr_url": pr_url,
+                "merged": merged,
+                "dry_run": config.dry_run,
+            }
+        )
+
+    report = {
+        "developer": config.developer_id,
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "prerequisites": prereqs,
+        "executed_tasks": executed,
+    }
+    report_path = ROOT / "docs" / f"{config.developer_id}_execution_report.json"
+    if not config.dry_run:
+        report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    return report

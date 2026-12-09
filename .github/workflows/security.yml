@@ -1,0 +1,41 @@
+name: Security & Code Quality
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-and-security:
+    name: Code Quality & Security
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements-dev.txt
+      - name: Install Python security tools
+        working-directory: backend
+        run: python -m pip install --upgrade pip && pip install ruff bandit pip-audit
+      - name: Run Ruff lint
+        working-directory: backend
+        run: ruff check .
+      - name: Run Bandit SAST scan
+        working-directory: backend
+        run: bandit -r apps config -ll -x apps/*/migrations
+      - name: Check for accidental secrets in repo
+        run: |
+          if grep -rnE "ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}" . --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=.venv; then
+            echo "Potential hardcoded secret detected!"
+            exit 1
+          fi

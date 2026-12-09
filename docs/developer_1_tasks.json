@@ -1,0 +1,747 @@
+[
+  {
+    "id": "DEVELOPER_1-001",
+    "developer": "developer_1",
+    "feature": "Implement custom email-based User model and manager",
+    "files": [
+      "backend/apps/accounts/models.py"
+    ],
+    "branch": "feature/developer-1-auth-user-model",
+    "commit_message": "feat(auth-user-model): implement custom email-based user model and manager",
+    "pr_title": "[DEVELOPER_1] Implement custom email-based User model and manager",
+    "test_command": "pytest tests/test_auth_registration.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-002",
+    "developer": "developer_1",
+    "feature": "Implement JWT login endpoint with lockout protection",
+    "files": [
+      "backend/apps/accounts/views.py",
+      "backend/apps/accounts/serializers.py"
+    ],
+    "branch": "feature/developer-1-auth-jwt-login",
+    "commit_message": "feat(auth-jwt-login): implement jwt login endpoint with lockout protection",
+    "pr_title": "[DEVELOPER_1] Implement JWT login endpoint with lockout protection",
+    "test_command": "pytest tests/test_auth_login_lockout.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-003",
+    "developer": "developer_1",
+    "feature": "Add customer registration and email verification tokens",
+    "files": [
+      "backend/apps/accounts/views.py"
+    ],
+    "branch": "feature/developer-1-auth-registration",
+    "commit_message": "feat(auth-registration): add customer registration and email verification tokens",
+    "pr_title": "[DEVELOPER_1] Add customer registration and email verification tokens",
+    "test_command": "pytest tests/test_auth_registration.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-004",
+    "developer": "developer_1",
+    "feature": "Add password change and one-time reset token flow",
+    "files": [
+      "backend/apps/accounts/views.py"
+    ],
+    "branch": "feature/developer-1-auth-password-reset",
+    "commit_message": "feat(auth-password-reset): add password change and one-time reset token flow",
+    "pr_title": "[DEVELOPER_1] Add password change and one-time reset token flow",
+    "test_command": "pytest tests/test_accounts_password_reset.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-005",
+    "developer": "developer_1",
+    "feature": "Track LoginHistory audit trail for failed and successful logins",
+    "files": [
+      "backend/apps/accounts/models.py"
+    ],
+    "branch": "feature/developer-1-auth-login-history",
+    "commit_message": "feat(auth-login-history): track loginhistory audit trail for failed and successful logins",
+    "pr_title": "[DEVELOPER_1] Track LoginHistory audit trail for failed and successful logins",
+    "test_command": "pytest tests/test_auth_login_lockout.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-006",
+    "developer": "developer_1",
+    "feature": "Add Super Admin user management CRUD and activation endpoints",
+    "files": [
+      "backend/apps/accounts/views.py"
+    ],
+    "branch": "feature/developer-1-auth-admin-user-crud",
+    "commit_message": "feat(auth-admin-user-crud): add super admin user management crud and activation endpoints",
+    "pr_title": "[DEVELOPER_1] Add Super Admin user management CRUD and activation endpoints",
+    "test_command": "pytest tests/test_rbac_permissions.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-007",
+    "developer": "developer_1",
+    "feature": "Create Role, Permission, RolePermission, and UserRole models",
+    "files": [
+      "backend/apps/rbac/models.py"
+    ],
+    "branch": "feature/developer-1-rbac-models",
+    "commit_message": "feat(rbac-models): create role, permission, rolepermission, and userrole models",
+    "pr_title": "[DEVELOPER_1] Create Role, Permission, RolePermission, and UserRole models",
+    "test_command": "pytest tests/test_rbac_models.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-008",
+    "developer": "developer_1",
+    "feature": "Implement idempotent 6-role RBAC permission matrix seeder",
+    "files": [
+      "backend/apps/rbac/services.py"
+    ],
+    "branch": "feature/developer-1-rbac-matrix-seeder",
+    "commit_message": "feat(rbac-matrix-seeder): implement idempotent 6-role rbac permission matrix seeder",
+    "pr_title": "[DEVELOPER_1] Implement idempotent 6-role RBAC permission matrix seeder",
+    "test_command": "pytest tests/test_rbac_seeder.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-009",
+    "developer": "developer_1",
+    "feature": "Enforce HasPermission and IsSuperAdmin DRF permission guards",
+    "files": [
+      "backend/apps/rbac/permissions.py"
+    ],
+    "branch": "feature/developer-1-rbac-drf-guard",
+    "commit_message": "feat(rbac-drf-guard): enforce haspermission and issuperadmin drf permission guards",
+    "pr_title": "[DEVELOPER_1] Enforce HasPermission and IsSuperAdmin DRF permission guards",
+    "test_command": "pytest tests/test_rbac_permissions.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-010",
+    "developer": "developer_1",
+    "feature": "Add RBAC role and permission assignment ViewSets",
+    "files": [
+      "backend/apps/rbac/views.py"
+    ],
+    "branch": "feature/developer-1-rbac-role-api",
+    "commit_message": "feat(rbac-role-api): add rbac role and permission assignment viewsets",
+    "pr_title": "[DEVELOPER_1] Add RBAC role and permission assignment ViewSets",
+    "test_command": "pytest tests/test_rbac_api.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-011",
+    "developer": "developer_1",
+    "feature": "Create immutable AuditLog model and AuditContextMiddleware",
+    "files": [
+      "backend/apps/audit/models.py",
+      "backend/apps/audit/middleware.py"
+    ],
+    "branch": "feature/developer-1-audit-log-model",
+    "commit_message": "feat(audit-log-model): create immutable auditlog model and auditcontextmiddleware",
+    "pr_title": "[DEVELOPER_1] Create immutable AuditLog model and AuditContextMiddleware",
+    "test_command": "pytest tests/test_audit_logging.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-012",
+    "developer": "developer_1",
+    "feature": "Expose read-only AuditLogViewSet for Super Admins",
+    "files": [
+      "backend/apps/audit/views.py"
+    ],
+    "branch": "feature/developer-1-audit-log-api",
+    "commit_message": "feat(audit-log-api): expose read-only auditlogviewset for super admins",
+    "pr_title": "[DEVELOPER_1] Expose read-only AuditLogViewSet for Super Admins",
+    "test_command": "pytest tests/test_audit_api.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-013",
+    "developer": "developer_1",
+    "feature": "Create ParkingFacility model with geo-coordinates and amenities",
+    "files": [
+      "backend/apps/facilities/models.py"
+    ],
+    "branch": "feature/developer-1-facilities-model",
+    "commit_message": "feat(facilities-model): create parkingfacility model with geo-coordinates and amenities",
+    "pr_title": "[DEVELOPER_1] Create ParkingFacility model with geo-coordinates and amenities",
+    "test_command": "pytest tests/test_facilities_models.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-014",
+    "developer": "developer_1",
+    "feature": "Add OperatingHours model and schedule validation",
+    "files": [
+      "backend/apps/facilities/models.py"
+    ],
+    "branch": "feature/developer-1-facilities-hours",
+    "commit_message": "feat(facilities-hours): add operatinghours model and schedule validation",
+    "pr_title": "[DEVELOPER_1] Add OperatingHours model and schedule validation",
+    "test_command": "pytest tests/test_facilities_hours.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-015",
+    "developer": "developer_1",
+    "feature": "Implement FacilityStaff assignment and facility-level scoping",
+    "files": [
+      "backend/apps/facilities/views.py"
+    ],
+    "branch": "feature/developer-1-facilities-staff",
+    "commit_message": "feat(facilities-staff): implement facilitystaff assignment and facility-level scoping",
+    "pr_title": "[DEVELOPER_1] Implement FacilityStaff assignment and facility-level scoping",
+    "test_command": "pytest tests/test_facilities_scoping.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-016",
+    "developer": "developer_1",
+    "feature": "Implement ParkingZone model and ViewSet",
+    "files": [
+      "backend/apps/parking/models.py",
+      "backend/apps/parking/views.py"
+    ],
+    "branch": "feature/developer-1-parking-zones",
+    "commit_message": "feat(parking-zones): implement parkingzone model and viewset",
+    "pr_title": "[DEVELOPER_1] Implement ParkingZone model and ViewSet",
+    "test_command": "pytest tests/test_parking_zones.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-017",
+    "developer": "developer_1",
+    "feature": "Add ParkingSlot types (EV, Accessible, Compact, Premium, Motorcycle)",
+    "files": [
+      "backend/apps/parking/models.py"
+    ],
+    "branch": "feature/developer-1-parking-slots",
+    "commit_message": "feat(parking-slots): add parkingslot types (ev, accessible, compact, premium, motorcycle)",
+    "pr_title": "[DEVELOPER_1] Add ParkingSlot types (EV, Accessible, Compact, Premium, Motorcycle)",
+    "test_command": "pytest tests/test_parking_slots.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-018",
+    "developer": "developer_1",
+    "feature": "Add bulk slot generator endpoint for facility onboarding",
+    "files": [
+      "backend/apps/parking/views.py"
+    ],
+    "branch": "feature/developer-1-parking-bulk-slots",
+    "commit_message": "feat(parking-bulk-slots): add bulk slot generator endpoint for facility onboarding",
+    "pr_title": "[DEVELOPER_1] Add bulk slot generator endpoint for facility onboarding",
+    "test_command": "pytest tests/test_parking_bulk_slots.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-019",
+    "developer": "developer_1",
+    "feature": "Implement ParkingRate hourly, daily max, and overtime pricing",
+    "files": [
+      "backend/apps/parking/models.py"
+    ],
+    "branch": "feature/developer-1-parking-rates",
+    "commit_message": "feat(parking-rates): implement parkingrate hourly, daily max, and overtime pricing",
+    "pr_title": "[DEVELOPER_1] Implement ParkingRate hourly, daily max, and overtime pricing",
+    "test_command": "pytest tests/test_parking_rates.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-020",
+    "developer": "developer_1",
+    "feature": "Add MaintenanceRecord reporting and resolution workflow",
+    "files": [
+      "backend/apps/parking/views.py"
+    ],
+    "branch": "feature/developer-1-parking-maintenance",
+    "commit_message": "feat(parking-maintenance): add maintenancerecord reporting and resolution workflow",
+    "pr_title": "[DEVELOPER_1] Add MaintenanceRecord reporting and resolution workflow",
+    "test_command": "pytest tests/test_parking_maintenance.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-021",
+    "developer": "developer_1",
+    "feature": "Add Django Channels WebSocket consumer for real-time occupancy",
+    "files": [
+      "backend/apps/parking/consumers.py",
+      "backend/apps/parking/routing.py"
+    ],
+    "branch": "feature/developer-1-parking-ws-consumer",
+    "commit_message": "feat(parking-ws-consumer): add django channels websocket consumer for real-time occupancy",
+    "pr_title": "[DEVELOPER_1] Add Django Channels WebSocket consumer for real-time occupancy",
+    "test_command": "pytest tests/test_parking_ws.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-022",
+    "developer": "developer_1",
+    "feature": "Build React AuthContext with JWT token refresh interceptor",
+    "files": [
+      "frontend/src/contexts/AuthContext.tsx",
+      "frontend/src/services/api.ts"
+    ],
+    "branch": "feature/developer-1-fe-auth-context",
+    "commit_message": "feat(fe-auth-context): build react authcontext with jwt token refresh interceptor",
+    "pr_title": "[DEVELOPER_1] Build React AuthContext with JWT token refresh interceptor",
+    "test_command": "npm test",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-023",
+    "developer": "developer_1",
+    "feature": "Implement ProtectedRoute component for role and permission checks",
+    "files": [
+      "frontend/src/components/ProtectedRoute.tsx"
+    ],
+    "branch": "feature/developer-1-fe-protected-route",
+    "commit_message": "feat(fe-protected-route): implement protectedroute component for role and permission checks",
+    "pr_title": "[DEVELOPER_1] Implement ProtectedRoute component for role and permission checks",
+    "test_command": "npm test",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-024",
+    "developer": "developer_1",
+    "feature": "Build LoginPage with React Hook Form and Zod validation",
+    "files": [
+      "frontend/src/pages/LoginPage.tsx"
+    ],
+    "branch": "feature/developer-1-fe-login-page",
+    "commit_message": "feat(fe-login-page): build loginpage with react hook form and zod validation",
+    "pr_title": "[DEVELOPER_1] Build LoginPage with React Hook Form and Zod validation",
+    "test_command": "npm test",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-025",
+    "developer": "developer_1",
+    "feature": "Build RegisterPage with password confirmation validation",
+    "files": [
+      "frontend/src/pages/RegisterPage.tsx"
+    ],
+    "branch": "feature/developer-1-fe-register-page",
+    "commit_message": "feat(fe-register-page): build registerpage with password confirmation validation",
+    "pr_title": "[DEVELOPER_1] Build RegisterPage with password confirmation validation",
+    "test_command": "npm test",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-026",
+    "developer": "developer_1",
+    "feature": "Build responsive DashboardLayout with fixed sidebar navigation",
+    "files": [
+      "frontend/src/layouts/DashboardLayout.tsx"
+    ],
+    "branch": "feature/developer-1-fe-dashboard-layout",
+    "commit_message": "feat(fe-dashboard-layout): build responsive dashboardlayout with fixed sidebar navigation",
+    "pr_title": "[DEVELOPER_1] Build responsive DashboardLayout with fixed sidebar navigation",
+    "test_command": "npm test",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-027",
+    "developer": "developer_1",
+    "feature": "Build SuperAdminDashboard with Recharts revenue trend and audit table",
+    "files": [
+      "frontend/src/dashboards/SuperAdminDashboard.tsx"
+    ],
+    "branch": "feature/developer-1-fe-super-admin-dash",
+    "commit_message": "feat(fe-super-admin-dash): build superadmindashboard with recharts revenue trend and audit table",
+    "pr_title": "[DEVELOPER_1] Build SuperAdminDashboard with Recharts revenue trend and audit table",
+    "test_command": "npm test",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-028",
+    "developer": "developer_1",
+    "feature": "Build ParkingAdminDashboard for facility and slot capacity oversight",
+    "files": [
+      "frontend/src/dashboards/ParkingAdminDashboard.tsx"
+    ],
+    "branch": "feature/developer-1-fe-parking-admin-dash",
+    "commit_message": "feat(fe-parking-admin-dash): build parkingadmindashboard for facility and slot capacity oversight",
+    "pr_title": "[DEVELOPER_1] Build ParkingAdminDashboard for facility and slot capacity oversight",
+    "test_command": "npm test",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-029",
+    "developer": "developer_1",
+    "feature": "Build FacilitiesPage with search and admin facility creation",
+    "files": [
+      "frontend/src/pages/FacilitiesPage.tsx"
+    ],
+    "branch": "feature/developer-1-fe-facilities-page",
+    "commit_message": "feat(fe-facilities-page): build facilitiespage with search and admin facility creation",
+    "pr_title": "[DEVELOPER_1] Build FacilitiesPage with search and admin facility creation",
+    "test_command": "npm test",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-030",
+    "developer": "developer_1",
+    "feature": "Build UsersRbacPage for user activation and role governance",
+    "files": [
+      "frontend/src/pages/UsersRbacPage.tsx"
+    ],
+    "branch": "feature/developer-1-fe-users-rbac-page",
+    "commit_message": "feat(fe-users-rbac-page): build usersrbacpage for user activation and role governance",
+    "pr_title": "[DEVELOPER_1] Build UsersRbacPage for user activation and role governance",
+    "test_command": "npm test",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-031",
+    "developer": "developer_1",
+    "feature": "Add RBAC, Auth, and Facility test & hardening suite #01",
+    "files": [
+      "backend/tests/test_rbac_permissions.py",
+      "docs/RBAC_DOCUMENTATION.md"
+    ],
+    "branch": "feature/developer-1-dev1-quality-suite-01",
+    "commit_message": "feat(dev1-quality-suite-01): add rbac, auth, and facility test & hardening suite #01",
+    "pr_title": "[DEVELOPER_1] Add RBAC, Auth, and Facility test & hardening suite #01",
+    "test_command": "pytest tests/test_rbac_permissions.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-032",
+    "developer": "developer_1",
+    "feature": "Add RBAC, Auth, and Facility test & hardening suite #02",
+    "files": [
+      "backend/tests/test_rbac_permissions.py",
+      "docs/RBAC_DOCUMENTATION.md"
+    ],
+    "branch": "feature/developer-1-dev1-quality-suite-02",
+    "commit_message": "feat(dev1-quality-suite-02): add rbac, auth, and facility test & hardening suite #02",
+    "pr_title": "[DEVELOPER_1] Add RBAC, Auth, and Facility test & hardening suite #02",
+    "test_command": "pytest tests/test_rbac_permissions.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-033",
+    "developer": "developer_1",
+    "feature": "Add RBAC, Auth, and Facility test & hardening suite #03",
+    "files": [
+      "backend/tests/test_rbac_permissions.py",
+      "docs/RBAC_DOCUMENTATION.md"
+    ],
+    "branch": "feature/developer-1-dev1-quality-suite-03",
+    "commit_message": "feat(dev1-quality-suite-03): add rbac, auth, and facility test & hardening suite #03",
+    "pr_title": "[DEVELOPER_1] Add RBAC, Auth, and Facility test & hardening suite #03",
+    "test_command": "pytest tests/test_rbac_permissions.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-034",
+    "developer": "developer_1",
+    "feature": "Add RBAC, Auth, and Facility test & hardening suite #04",
+    "files": [
+      "backend/tests/test_rbac_permissions.py",
+      "docs/RBAC_DOCUMENTATION.md"
+    ],
+    "branch": "feature/developer-1-dev1-quality-suite-04",
+    "commit_message": "feat(dev1-quality-suite-04): add rbac, auth, and facility test & hardening suite #04",
+    "pr_title": "[DEVELOPER_1] Add RBAC, Auth, and Facility test & hardening suite #04",
+    "test_command": "pytest tests/test_rbac_permissions.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-035",
+    "developer": "developer_1",
+    "feature": "Add RBAC, Auth, and Facility test & hardening suite #05",
+    "files": [
+      "backend/tests/test_rbac_permissions.py",
+      "docs/RBAC_DOCUMENTATION.md"
+    ],
+    "branch": "feature/developer-1-dev1-quality-suite-05",
+    "commit_message": "feat(dev1-quality-suite-05): add rbac, auth, and facility test & hardening suite #05",
+    "pr_title": "[DEVELOPER_1] Add RBAC, Auth, and Facility test & hardening suite #05",
+    "test_command": "pytest tests/test_rbac_permissions.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-036",
+    "developer": "developer_1",
+    "feature": "Add RBAC, Auth, and Facility test & hardening suite #06",
+    "files": [
+      "backend/tests/test_rbac_permissions.py",
+      "docs/RBAC_DOCUMENTATION.md"
+    ],
+    "branch": "feature/developer-1-dev1-quality-suite-06",
+    "commit_message": "feat(dev1-quality-suite-06): add rbac, auth, and facility test & hardening suite #06",
+    "pr_title": "[DEVELOPER_1] Add RBAC, Auth, and Facility test & hardening suite #06",
+    "test_command": "pytest tests/test_rbac_permissions.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-037",
+    "developer": "developer_1",
+    "feature": "Add RBAC, Auth, and Facility test & hardening suite #07",
+    "files": [
+      "backend/tests/test_rbac_permissions.py",
+      "docs/RBAC_DOCUMENTATION.md"
+    ],
+    "branch": "feature/developer-1-dev1-quality-suite-07",
+    "commit_message": "feat(dev1-quality-suite-07): add rbac, auth, and facility test & hardening suite #07",
+    "pr_title": "[DEVELOPER_1] Add RBAC, Auth, and Facility test & hardening suite #07",
+    "test_command": "pytest tests/test_rbac_permissions.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-038",
+    "developer": "developer_1",
+    "feature": "Add RBAC, Auth, and Facility test & hardening suite #08",
+    "files": [
+      "backend/tests/test_rbac_permissions.py",
+      "docs/RBAC_DOCUMENTATION.md"
+    ],
+    "branch": "feature/developer-1-dev1-quality-suite-08",
+    "commit_message": "feat(dev1-quality-suite-08): add rbac, auth, and facility test & hardening suite #08",
+    "pr_title": "[DEVELOPER_1] Add RBAC, Auth, and Facility test & hardening suite #08",
+    "test_command": "pytest tests/test_rbac_permissions.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-039",
+    "developer": "developer_1",
+    "feature": "Add RBAC, Auth, and Facility test & hardening suite #09",
+    "files": [
+      "backend/tests/test_rbac_permissions.py",
+      "docs/RBAC_DOCUMENTATION.md"
+    ],
+    "branch": "feature/developer-1-dev1-quality-suite-09",
+    "commit_message": "feat(dev1-quality-suite-09): add rbac, auth, and facility test & hardening suite #09",
+    "pr_title": "[DEVELOPER_1] Add RBAC, Auth, and Facility test & hardening suite #09",
+    "test_command": "pytest tests/test_rbac_permissions.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-040",
+    "developer": "developer_1",
+    "feature": "Add RBAC, Auth, and Facility test & hardening suite #10",
+    "files": [
+      "backend/tests/test_rbac_permissions.py",
+      "docs/RBAC_DOCUMENTATION.md"
+    ],
+    "branch": "feature/developer-1-dev1-quality-suite-10",
+    "commit_message": "feat(dev1-quality-suite-10): add rbac, auth, and facility test & hardening suite #10",
+    "pr_title": "[DEVELOPER_1] Add RBAC, Auth, and Facility test & hardening suite #10",
+    "test_command": "pytest tests/test_rbac_permissions.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-041",
+    "developer": "developer_1",
+    "feature": "Add RBAC, Auth, and Facility test & hardening suite #11",
+    "files": [
+      "backend/tests/test_rbac_permissions.py",
+      "docs/RBAC_DOCUMENTATION.md"
+    ],
+    "branch": "feature/developer-1-dev1-quality-suite-11",
+    "commit_message": "feat(dev1-quality-suite-11): add rbac, auth, and facility test & hardening suite #11",
+    "pr_title": "[DEVELOPER_1] Add RBAC, Auth, and Facility test & hardening suite #11",
+    "test_command": "pytest tests/test_rbac_permissions.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-042",
+    "developer": "developer_1",
+    "feature": "Add RBAC, Auth, and Facility test & hardening suite #12",
+    "files": [
+      "backend/tests/test_rbac_permissions.py",
+      "docs/RBAC_DOCUMENTATION.md"
+    ],
+    "branch": "feature/developer-1-dev1-quality-suite-12",
+    "commit_message": "feat(dev1-quality-suite-12): add rbac, auth, and facility test & hardening suite #12",
+    "pr_title": "[DEVELOPER_1] Add RBAC, Auth, and Facility test & hardening suite #12",
+    "test_command": "pytest tests/test_rbac_permissions.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-043",
+    "developer": "developer_1",
+    "feature": "Add RBAC, Auth, and Facility test & hardening suite #13",
+    "files": [
+      "backend/tests/test_rbac_permissions.py",
+      "docs/RBAC_DOCUMENTATION.md"
+    ],
+    "branch": "feature/developer-1-dev1-quality-suite-13",
+    "commit_message": "feat(dev1-quality-suite-13): add rbac, auth, and facility test & hardening suite #13",
+    "pr_title": "[DEVELOPER_1] Add RBAC, Auth, and Facility test & hardening suite #13",
+    "test_command": "pytest tests/test_rbac_permissions.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-044",
+    "developer": "developer_1",
+    "feature": "Add RBAC, Auth, and Facility test & hardening suite #14",
+    "files": [
+      "backend/tests/test_rbac_permissions.py",
+      "docs/RBAC_DOCUMENTATION.md"
+    ],
+    "branch": "feature/developer-1-dev1-quality-suite-14",
+    "commit_message": "feat(dev1-quality-suite-14): add rbac, auth, and facility test & hardening suite #14",
+    "pr_title": "[DEVELOPER_1] Add RBAC, Auth, and Facility test & hardening suite #14",
+    "test_command": "pytest tests/test_rbac_permissions.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-045",
+    "developer": "developer_1",
+    "feature": "Add RBAC, Auth, and Facility test & hardening suite #15",
+    "files": [
+      "backend/tests/test_rbac_permissions.py",
+      "docs/RBAC_DOCUMENTATION.md"
+    ],
+    "branch": "feature/developer-1-dev1-quality-suite-15",
+    "commit_message": "feat(dev1-quality-suite-15): add rbac, auth, and facility test & hardening suite #15",
+    "pr_title": "[DEVELOPER_1] Add RBAC, Auth, and Facility test & hardening suite #15",
+    "test_command": "pytest tests/test_rbac_permissions.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-046",
+    "developer": "developer_1",
+    "feature": "Add RBAC, Auth, and Facility test & hardening suite #16",
+    "files": [
+      "backend/tests/test_rbac_permissions.py",
+      "docs/RBAC_DOCUMENTATION.md"
+    ],
+    "branch": "feature/developer-1-dev1-quality-suite-16",
+    "commit_message": "feat(dev1-quality-suite-16): add rbac, auth, and facility test & hardening suite #16",
+    "pr_title": "[DEVELOPER_1] Add RBAC, Auth, and Facility test & hardening suite #16",
+    "test_command": "pytest tests/test_rbac_permissions.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-047",
+    "developer": "developer_1",
+    "feature": "Add RBAC, Auth, and Facility test & hardening suite #17",
+    "files": [
+      "backend/tests/test_rbac_permissions.py",
+      "docs/RBAC_DOCUMENTATION.md"
+    ],
+    "branch": "feature/developer-1-dev1-quality-suite-17",
+    "commit_message": "feat(dev1-quality-suite-17): add rbac, auth, and facility test & hardening suite #17",
+    "pr_title": "[DEVELOPER_1] Add RBAC, Auth, and Facility test & hardening suite #17",
+    "test_command": "pytest tests/test_rbac_permissions.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-048",
+    "developer": "developer_1",
+    "feature": "Add RBAC, Auth, and Facility test & hardening suite #18",
+    "files": [
+      "backend/tests/test_rbac_permissions.py",
+      "docs/RBAC_DOCUMENTATION.md"
+    ],
+    "branch": "feature/developer-1-dev1-quality-suite-18",
+    "commit_message": "feat(dev1-quality-suite-18): add rbac, auth, and facility test & hardening suite #18",
+    "pr_title": "[DEVELOPER_1] Add RBAC, Auth, and Facility test & hardening suite #18",
+    "test_command": "pytest tests/test_rbac_permissions.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-049",
+    "developer": "developer_1",
+    "feature": "Add RBAC, Auth, and Facility test & hardening suite #19",
+    "files": [
+      "backend/tests/test_rbac_permissions.py",
+      "docs/RBAC_DOCUMENTATION.md"
+    ],
+    "branch": "feature/developer-1-dev1-quality-suite-19",
+    "commit_message": "feat(dev1-quality-suite-19): add rbac, auth, and facility test & hardening suite #19",
+    "pr_title": "[DEVELOPER_1] Add RBAC, Auth, and Facility test & hardening suite #19",
+    "test_command": "pytest tests/test_rbac_permissions.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-050",
+    "developer": "developer_1",
+    "feature": "Add RBAC, Auth, and Facility test & hardening suite #20",
+    "files": [
+      "backend/tests/test_rbac_permissions.py",
+      "docs/RBAC_DOCUMENTATION.md"
+    ],
+    "branch": "feature/developer-1-dev1-quality-suite-20",
+    "commit_message": "feat(dev1-quality-suite-20): add rbac, auth, and facility test & hardening suite #20",
+    "pr_title": "[DEVELOPER_1] Add RBAC, Auth, and Facility test & hardening suite #20",
+    "test_command": "pytest tests/test_rbac_permissions.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-051",
+    "developer": "developer_1",
+    "feature": "Add RBAC, Auth, and Facility test & hardening suite #21",
+    "files": [
+      "backend/tests/test_rbac_permissions.py",
+      "docs/RBAC_DOCUMENTATION.md"
+    ],
+    "branch": "feature/developer-1-dev1-quality-suite-21",
+    "commit_message": "feat(dev1-quality-suite-21): add rbac, auth, and facility test & hardening suite #21",
+    "pr_title": "[DEVELOPER_1] Add RBAC, Auth, and Facility test & hardening suite #21",
+    "test_command": "pytest tests/test_rbac_permissions.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-052",
+    "developer": "developer_1",
+    "feature": "Add RBAC, Auth, and Facility test & hardening suite #22",
+    "files": [
+      "backend/tests/test_rbac_permissions.py",
+      "docs/RBAC_DOCUMENTATION.md"
+    ],
+    "branch": "feature/developer-1-dev1-quality-suite-22",
+    "commit_message": "feat(dev1-quality-suite-22): add rbac, auth, and facility test & hardening suite #22",
+    "pr_title": "[DEVELOPER_1] Add RBAC, Auth, and Facility test & hardening suite #22",
+    "test_command": "pytest tests/test_rbac_permissions.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-053",
+    "developer": "developer_1",
+    "feature": "Add RBAC, Auth, and Facility test & hardening suite #23",
+    "files": [
+      "backend/tests/test_rbac_permissions.py",
+      "docs/RBAC_DOCUMENTATION.md"
+    ],
+    "branch": "feature/developer-1-dev1-quality-suite-23",
+    "commit_message": "feat(dev1-quality-suite-23): add rbac, auth, and facility test & hardening suite #23",
+    "pr_title": "[DEVELOPER_1] Add RBAC, Auth, and Facility test & hardening suite #23",
+    "test_command": "pytest tests/test_rbac_permissions.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-054",
+    "developer": "developer_1",
+    "feature": "Add RBAC, Auth, and Facility test & hardening suite #24",
+    "files": [
+      "backend/tests/test_rbac_permissions.py",
+      "docs/RBAC_DOCUMENTATION.md"
+    ],
+    "branch": "feature/developer-1-dev1-quality-suite-24",
+    "commit_message": "feat(dev1-quality-suite-24): add rbac, auth, and facility test & hardening suite #24",
+    "pr_title": "[DEVELOPER_1] Add RBAC, Auth, and Facility test & hardening suite #24",
+    "test_command": "pytest tests/test_rbac_permissions.py",
+    "status": "pending"
+  },
+  {
+    "id": "DEVELOPER_1-055",
+    "developer": "developer_1",
+    "feature": "Add RBAC, Auth, and Facility test & hardening suite #25",
+    "files": [
+      "backend/tests/test_rbac_permissions.py",
+      "docs/RBAC_DOCUMENTATION.md"
+    ],
+    "branch": "feature/developer-1-dev1-quality-suite-25",
+    "commit_message": "feat(dev1-quality-suite-25): add rbac, auth, and facility test & hardening suite #25",
+    "pr_title": "[DEVELOPER_1] Add RBAC, Auth, and Facility test & hardening suite #25",
+    "test_command": "pytest tests/test_rbac_permissions.py",
+    "status": "pending"
+  }
+]
