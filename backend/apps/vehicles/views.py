@@ -29,5 +29,5 @@ class VehicleViewSet(viewsets.ModelViewSet):
 
     def perform_create(self, serializer):
         if serializer.validated_data.get("is_default"):
-            Vehicle.objects.filter(owner=self.request.user).update(is_default=False)
+            Vehicle.objects.filter(owner_id=self.request.user.pk).update(is_default=False)
         serializer.save(owner_id=self.request.user.pk)
