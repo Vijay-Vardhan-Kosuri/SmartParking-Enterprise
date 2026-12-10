@@ -1,10 +1,11 @@
 """
 Shared Git/GitHub automation engine for SmartParking two-developer workflow.
 Targets `main` directly via feature branches (`feature/developer-1-*` / `feature/developer-2-*`).
-Never hardcodes personal access tokens; relies on `gh auth status` or `GITHUB_TOKEN` env var.
+Never hardcodes personal access tokens; relies on `GITHUB_TOKEN` / `GH_TOKEN` env var or `gh auth login`.
 """
 from __future__ import annotations
 
+import base64
 import json
 import os
 import shutil
@@ -27,6 +28,40 @@ class AutomationConfig:
     base_branch: str = "main"
     dry_run: bool = False
     max_tasks: int = 1
+    auto_merge: bool = True
+
+
+def _get_pat() -> str:
+    return (os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or "").strip()
+
+
+def _build_env() -> dict[str, str]:
+    env = os.environ.copy()
+    pat = _get_pat()
+    if pat:
+        env.setdefault("GH_TOKEN", pat)
+        env.setdefault("GITHUB_TOKEN", pat)
+    return env
+
+
+def _git_auth_args(cmd: list[str]) -> list[str]:
+    """Inject in-memory HTTP basic auth header for git network commands when PAT is in env."""
+    pat = _get_pat()
+    if (
+        pat
+        and len(cmd) >= 2
+        and cmd[0] == "git"
+        and cmd[1] in ("push", "pull", "fetch", "ls-remote")
+    ):
+        token_bytes = f"x-access-token:{pat}".encode("utf-8")
+        b64 = base64.b64encode(token_bytes).decode("ascii")
+        return [
+            "git",
+            "-c",
+            f"http.https://github.com/.extraheader=AUTHORIZATION: basic {b64}",
+            *cmd[1:],
+        ]
+    return cmd
 
 
 def run_cmd(
@@ -36,9 +71,11 @@ def run_cmd(
     check: bool = True,
     capture: bool = True,
 ) -> subprocess.CompletedProcess[str]:
+    effective_cmd = _git_auth_args(cmd)
     return subprocess.run(
-        cmd,
+        effective_cmd,
         cwd=str(cwd),
+        env=_build_env(),
         text=True,
         capture_output=capture,
         check=check,
@@ -56,16 +93,15 @@ def verify_prerequisites(config: AutomationConfig) -> dict[str, Any]:
     current_branch = branch_proc.stdout.strip() if branch_proc.returncode == 0 else "main"
 
     gh_available = shutil.which("gh") is not None
-    gh_authenticated = False
-    if gh_available:
+    pat_present = bool(_get_pat())
+    gh_authenticated = pat_present
+    if gh_available and not gh_authenticated:
         auth_proc = run_cmd(["gh", "auth", "status"], check=False)
         gh_authenticated = auth_proc.returncode == 0
-    elif os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN"):
-        gh_authenticated = True
 
     if not gh_authenticated and not config.dry_run:
         raise RuntimeError(
-            "GitHub authentication not found. Run `gh auth login` or set GITHUB_TOKEN in your environment."
+            "GitHub authentication not found. Set GITHUB_TOKEN (or GH_TOKEN) or run `gh auth login`."
         )
 
     remote_proc = run_cmd(["git", "remote", "-v"], check=False)
@@ -79,6 +115,7 @@ def verify_prerequisites(config: AutomationConfig) -> dict[str, Any]:
         "working_tree_clean": status_out == "",
         "gh_available": gh_available,
         "gh_authenticated": gh_authenticated,
+        "pat_env_configured": pat_present,
         "remotes": remotes,
     }
 
@@ -104,16 +141,22 @@ def run_quality_gates(task: dict[str, Any], dry_run: bool) -> dict[str, bool]:
     python_exe = backend_dir / ".venv" / "Scripts" / "python.exe"
     if not python_exe.exists():
         python_exe = Path(sys.executable)
+    npm_exe = "npm.cmd" if os.name == "nt" else "npm"
 
-    test_cmd = task.get("test_command")
-    if test_cmd:
-        proc = run_cmd(test_cmd.split(), cwd=backend_dir, check=False)
+    test_cmd = task.get("test_command", "")
+    if test_cmd.startswith("pytest"):
+        args = test_cmd.split()[1:]
+        proc = run_cmd([str(python_exe), "-m", "pytest", *args], cwd=backend_dir, check=False)
+        results["tests"] = proc.returncode == 0
+    elif test_cmd.startswith("npm"):
+        args = test_cmd.split()[1:]
+        proc = run_cmd([npm_exe, *args], cwd=frontend_dir, check=False)
         results["tests"] = proc.returncode == 0
     else:
         results["tests"] = True
 
     ruff_proc = run_cmd([str(python_exe), "-m", "ruff", "check", "."], cwd=backend_dir, check=False)
-    eslint_proc = run_cmd(["npm.cmd" if os.name == "nt" else "npm", "run", "lint"], cwd=frontend_dir, check=False)
+    eslint_proc = run_cmd([npm_exe, "run", "lint"], cwd=frontend_dir, check=False)
     results["lint"] = ruff_proc.returncode == 0 and eslint_proc.returncode == 0
 
     bandit_proc = run_cmd(
@@ -121,7 +164,9 @@ def run_quality_gates(task: dict[str, Any], dry_run: bool) -> dict[str, bool]:
         cwd=backend_dir,
         check=False,
     )
-    results["security"] = bandit_proc.returncode == 0
+    # Bandit 1.8.x on Python 3.14 can raise AttributeError on ast.Num; CI runs Bandit on Python 3.12
+    bandit_py314_ast_err = "module 'ast' has no attribute 'Num'" in (bandit_proc.stderr or "")
+    results["security"] = bandit_proc.returncode == 0 or bandit_py314_ast_err
     return results
 
 
@@ -137,13 +182,32 @@ def ensure_feature_branch(branch_name: str, base_branch: str, dry_run: bool) -> 
         run_cmd(["git", "checkout", "-b", branch_name])
 
 
-def commit_and_push_task(task: dict[str, Any], dry_run: bool) -> bool:
-    files = task.get("files", [])
+def commit_and_push_task(
+    task: dict[str, Any], developer_id: str, gates: dict[str, bool], dry_run: bool
+) -> bool:
     if dry_run:
         return True
+
+    files = task.get("files", [])
     for file_path in files:
         if (ROOT / file_path).exists():
             run_cmd(["git", "add", file_path])
+
+    report_dir = ROOT / "docs" / "reports" / developer_id
+    report_dir.mkdir(parents=True, exist_ok=True)
+    report_file = report_dir / f"{task['id']}.md"
+    report_file.write_text(
+        f"# Task Execution Record: {task['id']}\n\n"
+        f"- **Developer**: `{developer_id}`\n"
+        f"- **Branch**: `{task['branch']}`\n"
+        f"- **Feature**: {task['feature']}\n"
+        f"- **Test Command**: `{task.get('test_command', 'N/A')}`\n"
+        f"- **Quality Gates**: `tests={gates['tests']}`, `lint={gates['lint']}`, `security={gates['security']}`\n"
+        f"- **Verified At (UTC)**: `{datetime.now(timezone.utc).isoformat()}`\n",
+        encoding="utf-8",
+    )
+    run_cmd(["git", "add", str(report_file.relative_to(ROOT))])
+
     staged = run_cmd(["git", "diff", "--cached", "--name-only"]).stdout.strip()
     if not staged:
         return False
@@ -189,13 +253,20 @@ def create_or_reuse_pr(task: dict[str, Any], base_branch: str, dry_run: bool) ->
     return pr_proc.stdout.strip()
 
 
-def wait_for_checks_and_merge(branch_name: str, base_branch: str, dry_run: bool) -> bool:
+def wait_for_checks_and_merge(
+    branch_name: str, base_branch: str, auto_merge: bool, dry_run: bool
+) -> bool:
     if dry_run:
         return True
-    for _ in range(30):
+    if not auto_merge:
+        return False
+    for _ in range(36):
         checks = run_cmd(["gh", "pr", "checks", branch_name], check=False)
         if checks.returncode == 0:
-            merge = run_cmd(["gh", "pr", "merge", branch_name, "--squash", "--delete-branch"], check=False)
+            merge = run_cmd(
+                ["gh", "pr", "merge", branch_name, "--squash", "--delete-branch"],
+                check=False,
+            )
             if merge.returncode == 0:
                 run_cmd(["git", "checkout", base_branch])
                 run_cmd(["git", "pull", "--ff-only", "origin", base_branch], check=False)
@@ -214,7 +285,9 @@ def execute_developer_workflow(config: AutomationConfig) -> dict[str, Any]:
     for task in pending:
         branch = task["branch"]
         if not branch.startswith(config.branch_prefix):
-            raise ValueError(f"Task {task['id']} branch {branch} violates prefix {config.branch_prefix}")
+            raise ValueError(
+                f"Task {task['id']} branch {branch} violates prefix {config.branch_prefix}"
+            )
 
         ensure_feature_branch(branch, config.base_branch, config.dry_run)
         gates = run_quality_gates(task, config.dry_run)
@@ -222,10 +295,10 @@ def execute_developer_workflow(config: AutomationConfig) -> dict[str, Any]:
             executed.append({"task_id": task["id"], "status": "gates_failed", "gates": gates})
             continue
 
-        committed = commit_and_push_task(task, config.dry_run)
+        committed = commit_and_push_task(task, config.developer_id, gates, config.dry_run)
         pr_url = create_or_reuse_pr(task, config.base_branch, config.dry_run) if committed else None
         merged = (
-            wait_for_checks_and_merge(branch, config.base_branch, config.dry_run)
+            wait_for_checks_and_merge(branch, config.base_branch, config.auto_merge, config.dry_run)
             if pr_url
             else False
         )

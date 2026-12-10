@@ -19,6 +19,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="SmartParking Developer 1 Automation")
     parser.add_argument("--dry-run", action="store_true", help="Validate without committing or pushing")
     parser.add_argument("--max-tasks", type=int, default=1, help="Number of pending tasks to process")
+    parser.add_argument("--no-merge", action="store_true", help="Create PRs without waiting/merging")
     args = parser.parse_args()
 
     config = AutomationConfig(
@@ -28,6 +29,7 @@ def main() -> None:
         base_branch="main",
         dry_run=args.dry_run,
         max_tasks=args.max_tasks,
+        auto_merge=not args.no_merge,
     )
     report = execute_developer_workflow(config)
     print(json.dumps(report, indent=2))
