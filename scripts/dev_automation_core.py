@@ -272,6 +272,8 @@ def wait_for_checks_and_merge(
                 run_cmd(["git", "pull", "--ff-only", "origin", base_branch], check=False)
                 return True
             return False
+        if "\tfail\t" in (checks.stdout or ""):
+            return False
         time.sleep(10)
     return False
 
