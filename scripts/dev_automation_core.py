@@ -89,6 +89,8 @@ def run_cmd(
         cwd=str(cwd),
         env=_build_env(token_env_keys),
         text=True,
+        encoding="utf-8",
+        errors="replace",
         capture_output=capture,
         check=check,
     )

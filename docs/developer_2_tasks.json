@@ -9,7 +9,7 @@
     "branch": "feature/developer-2-vehicles-model",
     "commit_message": "feat(vehicles-model): implement vehicle model with normalized license plate storage",
     "pr_title": "[DEVELOPER_2] Implement Vehicle model with normalized license plate storage",
-    "test_command": "pytest tests/test_vehicles_models.py",
+    "test_command": "pytest tests/unit/test_vehicle_plate_normalization.py",
     "status": "pending"
   },
   {
@@ -22,7 +22,7 @@
     "branch": "feature/developer-2-vehicles-api",
     "commit_message": "feat(vehicles-api): build vehicleviewset with owner-scoped queryset isolation",
     "pr_title": "[DEVELOPER_2] Build VehicleViewSet with owner-scoped queryset isolation",
-    "test_command": "pytest tests/test_vehicles_api.py",
+    "test_command": "pytest tests/api/test_api_vehicles_crud.py",
     "status": "pending"
   },
   {
@@ -35,7 +35,7 @@
     "branch": "feature/developer-2-reservations-model",
     "commit_message": "feat(reservations-model): create reservation model with booking reference and qr token",
     "pr_title": "[DEVELOPER_2] Create Reservation model with booking reference and QR token",
-    "test_command": "pytest tests/test_reservations_models.py",
+    "test_command": "pytest tests/test_reservation_concurrency.py",
     "status": "pending"
   },
   {
@@ -49,7 +49,7 @@
     "commit_message": "feat(reservations-atomic): implement concurrency-safe reservation creation with select_for_update",
     "pr_title": "[DEVELOPER_2] Implement concurrency-safe reservation creation with select_for_update",
     "test_command": "pytest tests/test_reservation_concurrency.py",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-005",
@@ -62,7 +62,7 @@
     "commit_message": "feat(reservations-extend-cancel): add atomic reservation extension and cancellation services",
     "pr_title": "[DEVELOPER_2] Add atomic reservation extension and cancellation services",
     "test_command": "pytest tests/test_reservation_concurrency.py",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-006",
@@ -74,7 +74,7 @@
     "branch": "feature/developer-2-reservations-expiry-task",
     "commit_message": "feat(reservations-expiry-task): add celery task to auto-expire unpaid reservations",
     "pr_title": "[DEVELOPER_2] Add Celery task to auto-expire unpaid reservations",
-    "test_command": "pytest tests/test_reservations_expiry.py",
+    "test_command": "pytest tests/unit/test_reservation_expiry_task.py",
     "status": "pending"
   },
   {
@@ -87,7 +87,7 @@
     "branch": "feature/developer-2-reservations-api",
     "commit_message": "feat(reservations-api): build reservationviewset with available-slots and qr endpoints",
     "pr_title": "[DEVELOPER_2] Build ReservationViewSet with available-slots and QR endpoints",
-    "test_command": "pytest tests/test_reservations_api.py",
+    "test_command": "pytest tests/api/test_api_reservations_crud.py",
     "status": "pending"
   },
   {
@@ -101,7 +101,7 @@
     "commit_message": "feat(payments-model): create pci-safe payment and refund models (no raw card/cvv)",
     "pr_title": "[DEVELOPER_2] Create PCI-safe Payment and Refund models (no raw card/CVV)",
     "test_command": "pytest tests/test_payments_and_refunds.py",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-009",
@@ -114,7 +114,7 @@
     "commit_message": "feat(payments-sandbox): implement sandbox payment processing and failure simulation",
     "pr_title": "[DEVELOPER_2] Implement sandbox payment processing and failure simulation",
     "test_command": "pytest tests/test_payments_and_refunds.py",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-010",
@@ -127,7 +127,7 @@
     "commit_message": "feat(payments-refunds): implement atomic full/partial refund processing",
     "pr_title": "[DEVELOPER_2] Implement atomic full/partial refund processing",
     "test_command": "pytest tests/test_payments_and_refunds.py",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-011",
@@ -141,7 +141,7 @@
     "commit_message": "feat(payments-pdf-invoice): add reportlab pdf invoice receipt generator endpoint",
     "pr_title": "[DEVELOPER_2] Add ReportLab PDF invoice receipt generator endpoint",
     "test_command": "pytest tests/test_payments_and_refunds.py",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-012",
@@ -153,7 +153,7 @@
     "branch": "feature/developer-2-payments-reconcile",
     "commit_message": "feat(payments-reconcile): add payment reconciliation action for finance managers",
     "pr_title": "[DEVELOPER_2] Add payment reconciliation action for Finance Managers",
-    "test_command": "pytest tests/test_payments_reconcile.py",
+    "test_command": "pytest tests/api/test_api_payment_reconcile.py",
     "status": "pending"
   },
   {
@@ -167,7 +167,7 @@
     "commit_message": "feat(sessions-models): create parkingsession and qrverification models",
     "pr_title": "[DEVELOPER_2] Create ParkingSession and QRVerification models",
     "test_command": "pytest tests/test_sessions_qr_entry_exit.py",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-014",
@@ -180,7 +180,7 @@
     "commit_message": "feat(sessions-qr-verify): implement hmac qr token verification and audit logging",
     "pr_title": "[DEVELOPER_2] Implement HMAC QR token verification and audit logging",
     "test_command": "pytest tests/test_sessions_qr_entry_exit.py",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-015",
@@ -193,7 +193,7 @@
     "commit_message": "feat(sessions-entry-exit): implement vehicle check-in/check-out and overtime fee calculation",
     "pr_title": "[DEVELOPER_2] Implement vehicle check-in/check-out and overtime fee calculation",
     "test_command": "pytest tests/test_sessions_qr_entry_exit.py",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-016",
@@ -205,7 +205,7 @@
     "branch": "feature/developer-2-sessions-flagging",
     "commit_message": "feat(sessions-flagging): add suspicious session flagging for security officers",
     "pr_title": "[DEVELOPER_2] Add suspicious session flagging for Security Officers",
-    "test_command": "pytest tests/test_sessions_flagging.py",
+    "test_command": "pytest tests/api/test_api_sessions_gate.py",
     "status": "pending"
   },
   {
@@ -219,7 +219,7 @@
     "branch": "feature/developer-2-notifications-module",
     "commit_message": "feat(notifications-module): implement notification model, service, and websocket consumer",
     "pr_title": "[DEVELOPER_2] Implement Notification model, service, and WebSocket consumer",
-    "test_command": "pytest tests/test_notifications.py",
+    "test_command": "pytest tests/api/test_api_notifications.py",
     "status": "pending"
   },
   {
@@ -232,7 +232,7 @@
     "branch": "feature/developer-2-analytics-overview",
     "commit_message": "feat(analytics-overview): implement system/facility/financial kpi overview endpoint",
     "pr_title": "[DEVELOPER_2] Implement system/facility/financial KPI overview endpoint",
-    "test_command": "pytest tests/test_analytics.py",
+    "test_command": "pytest tests/api/test_api_analytics.py",
     "status": "pending"
   },
   {
@@ -245,7 +245,7 @@
     "branch": "feature/developer-2-analytics-exports",
     "commit_message": "feat(analytics-exports): add csv and pdf executive report export endpoints",
     "pr_title": "[DEVELOPER_2] Add CSV and PDF executive report export endpoints",
-    "test_command": "pytest tests/test_analytics_exports.py",
+    "test_command": "pytest tests/api/test_api_analytics.py",
     "status": "pending"
   },
   {
@@ -259,7 +259,7 @@
     "branch": "feature/developer-2-reviews-module",
     "commit_message": "feat(reviews-module): implement verified facility reviews and ratings viewset",
     "pr_title": "[DEVELOPER_2] Implement verified facility Reviews and ratings ViewSet",
-    "test_command": "pytest tests/test_reviews.py",
+    "test_command": "pytest tests/api/test_api_reviews.py",
     "status": "pending"
   },
   {
@@ -273,7 +273,7 @@
     "branch": "feature/developer-2-support-module",
     "commit_message": "feat(support-module): implement supportticket submission and admin response workflow",
     "pr_title": "[DEVELOPER_2] Implement SupportTicket submission and admin response workflow",
-    "test_command": "pytest tests/test_support.py",
+    "test_command": "pytest tests/api/test_api_support_tickets.py",
     "status": "pending"
   },
   {
@@ -287,7 +287,7 @@
     "commit_message": "feat(fe-customer-dash): build customerdashboard with payments, cancellations, and qr modal",
     "pr_title": "[DEVELOPER_2] Build CustomerDashboard with payments, cancellations, and QR modal",
     "test_command": "npm test",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-023",
@@ -300,7 +300,7 @@
     "commit_message": "feat(fe-operator-dash): build operatordashboard with live slot occupancy and maintenance toggle",
     "pr_title": "[DEVELOPER_2] Build OperatorDashboard with live slot occupancy and maintenance toggle",
     "test_command": "npm test",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-024",
@@ -313,7 +313,7 @@
     "commit_message": "feat(fe-security-dash): build securitydashboard with qr gate scanner and check-out controls",
     "pr_title": "[DEVELOPER_2] Build SecurityDashboard with QR gate scanner and check-out controls",
     "test_command": "npm test",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-025",
@@ -326,7 +326,7 @@
     "commit_message": "feat(fe-finance-dash): build financedashboard with transaction reconciliation and refunds",
     "pr_title": "[DEVELOPER_2] Build FinanceDashboard with transaction reconciliation and refunds",
     "test_command": "npm test",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-026",
@@ -339,7 +339,7 @@
     "commit_message": "feat(fe-reservations-page): build reservationspage with slot availability lookup and booking form",
     "pr_title": "[DEVELOPER_2] Build ReservationsPage with slot availability lookup and booking form",
     "test_command": "npm test",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-027",
@@ -352,7 +352,7 @@
     "commit_message": "feat(fe-vehicles-page): build vehiclespage for driver vehicle registration and management",
     "pr_title": "[DEVELOPER_2] Build VehiclesPage for driver vehicle registration and management",
     "test_command": "npm test",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-028",
@@ -365,7 +365,7 @@
     "commit_message": "feat(fe-notifications-page): build notificationspage with mark-all-read support",
     "pr_title": "[DEVELOPER_2] Build NotificationsPage with mark-all-read support",
     "test_command": "npm test",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-029",
@@ -378,7 +378,7 @@
     "commit_message": "feat(fe-data-table): build reusable datatable with search and pagination",
     "pr_title": "[DEVELOPER_2] Build reusable DataTable with search and pagination",
     "test_command": "npm test",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-030",
@@ -392,7 +392,7 @@
     "commit_message": "feat(fe-stat-card-badges): build statcard, statusbadge, and confirmdialog ui components",
     "pr_title": "[DEVELOPER_2] Build StatCard, StatusBadge, and ConfirmDialog UI components",
     "test_command": "npm test",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-031",
@@ -406,7 +406,7 @@
     "commit_message": "feat(dev2-quality-suite-01): add reservation, payment, session & frontend test suite #01",
     "pr_title": "[DEVELOPER_2] Add Reservation, Payment, Session & Frontend test suite #01",
     "test_command": "pytest tests/test_reservation_concurrency.py",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-032",
@@ -420,7 +420,7 @@
     "commit_message": "feat(dev2-quality-suite-02): add reservation, payment, session & frontend test suite #02",
     "pr_title": "[DEVELOPER_2] Add Reservation, Payment, Session & Frontend test suite #02",
     "test_command": "pytest tests/test_reservation_concurrency.py",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-033",
@@ -434,7 +434,7 @@
     "commit_message": "feat(dev2-quality-suite-03): add reservation, payment, session & frontend test suite #03",
     "pr_title": "[DEVELOPER_2] Add Reservation, Payment, Session & Frontend test suite #03",
     "test_command": "pytest tests/test_reservation_concurrency.py",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-034",
@@ -448,7 +448,7 @@
     "commit_message": "feat(dev2-quality-suite-04): add reservation, payment, session & frontend test suite #04",
     "pr_title": "[DEVELOPER_2] Add Reservation, Payment, Session & Frontend test suite #04",
     "test_command": "pytest tests/test_reservation_concurrency.py",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-035",
@@ -462,7 +462,7 @@
     "commit_message": "feat(dev2-quality-suite-05): add reservation, payment, session & frontend test suite #05",
     "pr_title": "[DEVELOPER_2] Add Reservation, Payment, Session & Frontend test suite #05",
     "test_command": "pytest tests/test_reservation_concurrency.py",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-036",
@@ -476,7 +476,7 @@
     "commit_message": "feat(dev2-quality-suite-06): add reservation, payment, session & frontend test suite #06",
     "pr_title": "[DEVELOPER_2] Add Reservation, Payment, Session & Frontend test suite #06",
     "test_command": "pytest tests/test_reservation_concurrency.py",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-037",
@@ -490,7 +490,7 @@
     "commit_message": "feat(dev2-quality-suite-07): add reservation, payment, session & frontend test suite #07",
     "pr_title": "[DEVELOPER_2] Add Reservation, Payment, Session & Frontend test suite #07",
     "test_command": "pytest tests/test_reservation_concurrency.py",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-038",
@@ -504,7 +504,7 @@
     "commit_message": "feat(dev2-quality-suite-08): add reservation, payment, session & frontend test suite #08",
     "pr_title": "[DEVELOPER_2] Add Reservation, Payment, Session & Frontend test suite #08",
     "test_command": "pytest tests/test_reservation_concurrency.py",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-039",
@@ -518,7 +518,7 @@
     "commit_message": "feat(dev2-quality-suite-09): add reservation, payment, session & frontend test suite #09",
     "pr_title": "[DEVELOPER_2] Add Reservation, Payment, Session & Frontend test suite #09",
     "test_command": "pytest tests/test_reservation_concurrency.py",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-040",
@@ -532,7 +532,7 @@
     "commit_message": "feat(dev2-quality-suite-10): add reservation, payment, session & frontend test suite #10",
     "pr_title": "[DEVELOPER_2] Add Reservation, Payment, Session & Frontend test suite #10",
     "test_command": "pytest tests/test_reservation_concurrency.py",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-041",
@@ -546,7 +546,7 @@
     "commit_message": "feat(dev2-quality-suite-11): add reservation, payment, session & frontend test suite #11",
     "pr_title": "[DEVELOPER_2] Add Reservation, Payment, Session & Frontend test suite #11",
     "test_command": "pytest tests/test_reservation_concurrency.py",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-042",
@@ -560,7 +560,7 @@
     "commit_message": "feat(dev2-quality-suite-12): add reservation, payment, session & frontend test suite #12",
     "pr_title": "[DEVELOPER_2] Add Reservation, Payment, Session & Frontend test suite #12",
     "test_command": "pytest tests/test_reservation_concurrency.py",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-043",
@@ -574,7 +574,7 @@
     "commit_message": "feat(dev2-quality-suite-13): add reservation, payment, session & frontend test suite #13",
     "pr_title": "[DEVELOPER_2] Add Reservation, Payment, Session & Frontend test suite #13",
     "test_command": "pytest tests/test_reservation_concurrency.py",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-044",
@@ -588,7 +588,7 @@
     "commit_message": "feat(dev2-quality-suite-14): add reservation, payment, session & frontend test suite #14",
     "pr_title": "[DEVELOPER_2] Add Reservation, Payment, Session & Frontend test suite #14",
     "test_command": "pytest tests/test_reservation_concurrency.py",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-045",
@@ -602,7 +602,7 @@
     "commit_message": "feat(dev2-quality-suite-15): add reservation, payment, session & frontend test suite #15",
     "pr_title": "[DEVELOPER_2] Add Reservation, Payment, Session & Frontend test suite #15",
     "test_command": "pytest tests/test_reservation_concurrency.py",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-046",
@@ -616,7 +616,7 @@
     "commit_message": "feat(dev2-quality-suite-16): add reservation, payment, session & frontend test suite #16",
     "pr_title": "[DEVELOPER_2] Add Reservation, Payment, Session & Frontend test suite #16",
     "test_command": "pytest tests/test_reservation_concurrency.py",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-047",
@@ -630,7 +630,7 @@
     "commit_message": "feat(dev2-quality-suite-17): add reservation, payment, session & frontend test suite #17",
     "pr_title": "[DEVELOPER_2] Add Reservation, Payment, Session & Frontend test suite #17",
     "test_command": "pytest tests/test_reservation_concurrency.py",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-048",
@@ -644,7 +644,7 @@
     "commit_message": "feat(dev2-quality-suite-18): add reservation, payment, session & frontend test suite #18",
     "pr_title": "[DEVELOPER_2] Add Reservation, Payment, Session & Frontend test suite #18",
     "test_command": "pytest tests/test_reservation_concurrency.py",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-049",
@@ -658,7 +658,7 @@
     "commit_message": "feat(dev2-quality-suite-19): add reservation, payment, session & frontend test suite #19",
     "pr_title": "[DEVELOPER_2] Add Reservation, Payment, Session & Frontend test suite #19",
     "test_command": "pytest tests/test_reservation_concurrency.py",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-050",
@@ -672,7 +672,7 @@
     "commit_message": "feat(dev2-quality-suite-20): add reservation, payment, session & frontend test suite #20",
     "pr_title": "[DEVELOPER_2] Add Reservation, Payment, Session & Frontend test suite #20",
     "test_command": "pytest tests/test_reservation_concurrency.py",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-051",
@@ -686,7 +686,7 @@
     "commit_message": "feat(dev2-quality-suite-21): add reservation, payment, session & frontend test suite #21",
     "pr_title": "[DEVELOPER_2] Add Reservation, Payment, Session & Frontend test suite #21",
     "test_command": "pytest tests/test_reservation_concurrency.py",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-052",
@@ -700,7 +700,7 @@
     "commit_message": "feat(dev2-quality-suite-22): add reservation, payment, session & frontend test suite #22",
     "pr_title": "[DEVELOPER_2] Add Reservation, Payment, Session & Frontend test suite #22",
     "test_command": "pytest tests/test_reservation_concurrency.py",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-053",
@@ -714,7 +714,7 @@
     "commit_message": "feat(dev2-quality-suite-23): add reservation, payment, session & frontend test suite #23",
     "pr_title": "[DEVELOPER_2] Add Reservation, Payment, Session & Frontend test suite #23",
     "test_command": "pytest tests/test_reservation_concurrency.py",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-054",
@@ -728,7 +728,7 @@
     "commit_message": "feat(dev2-quality-suite-24): add reservation, payment, session & frontend test suite #24",
     "pr_title": "[DEVELOPER_2] Add Reservation, Payment, Session & Frontend test suite #24",
     "test_command": "pytest tests/test_reservation_concurrency.py",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "DEVELOPER_2-055",
@@ -742,6 +742,6 @@
     "commit_message": "feat(dev2-quality-suite-25): add reservation, payment, session & frontend test suite #25",
     "pr_title": "[DEVELOPER_2] Add Reservation, Payment, Session & Frontend test suite #25",
     "test_command": "pytest tests/test_reservation_concurrency.py",
-    "status": "pending"
+    "status": "completed"
   }
 ]

@@ -49,7 +49,7 @@
     "branch": "feature/developer-1-auth-password-reset",
     "commit_message": "feat(auth-password-reset): add password change and one-time reset token flow",
     "pr_title": "[DEVELOPER_1] Add password change and one-time reset token flow",
-    "test_command": "pytest tests/test_accounts_password_reset.py",
+    "test_command": "pytest tests/api/test_api_password_reset.py",
     "status": "pending"
   },
   {
@@ -88,7 +88,7 @@
     "branch": "feature/developer-1-rbac-models",
     "commit_message": "feat(rbac-models): create role, permission, rolepermission, and userrole models",
     "pr_title": "[DEVELOPER_1] Create Role, Permission, RolePermission, and UserRole models",
-    "test_command": "pytest tests/test_rbac_models.py",
+    "test_command": "pytest tests/unit/test_rbac_services_matrix.py",
     "status": "pending"
   },
   {
@@ -101,7 +101,7 @@
     "branch": "feature/developer-1-rbac-matrix-seeder",
     "commit_message": "feat(rbac-matrix-seeder): implement idempotent 6-role rbac permission matrix seeder",
     "pr_title": "[DEVELOPER_1] Implement idempotent 6-role RBAC permission matrix seeder",
-    "test_command": "pytest tests/test_rbac_seeder.py",
+    "test_command": "pytest tests/unit/test_rbac_services_matrix.py",
     "status": "pending"
   },
   {
@@ -127,7 +127,7 @@
     "branch": "feature/developer-1-rbac-role-api",
     "commit_message": "feat(rbac-role-api): add rbac role and permission assignment viewsets",
     "pr_title": "[DEVELOPER_1] Add RBAC role and permission assignment ViewSets",
-    "test_command": "pytest tests/test_rbac_api.py",
+    "test_command": "pytest tests/api/test_api_rbac_seed.py",
     "status": "pending"
   },
   {
@@ -141,7 +141,7 @@
     "branch": "feature/developer-1-audit-log-model",
     "commit_message": "feat(audit-log-model): create immutable auditlog model and auditcontextmiddleware",
     "pr_title": "[DEVELOPER_1] Create immutable AuditLog model and AuditContextMiddleware",
-    "test_command": "pytest tests/test_audit_logging.py",
+    "test_command": "pytest tests/unit/test_audit_service.py",
     "status": "pending"
   },
   {
@@ -154,7 +154,7 @@
     "branch": "feature/developer-1-audit-log-api",
     "commit_message": "feat(audit-log-api): expose read-only auditlogviewset for super admins",
     "pr_title": "[DEVELOPER_1] Expose read-only AuditLogViewSet for Super Admins",
-    "test_command": "pytest tests/test_audit_api.py",
+    "test_command": "pytest tests/api/test_api_audit_logs.py",
     "status": "pending"
   },
   {
@@ -167,7 +167,7 @@
     "branch": "feature/developer-1-facilities-model",
     "commit_message": "feat(facilities-model): create parkingfacility model with geo-coordinates and amenities",
     "pr_title": "[DEVELOPER_1] Create ParkingFacility model with geo-coordinates and amenities",
-    "test_command": "pytest tests/test_facilities_models.py",
+    "test_command": "pytest tests/unit/test_facility_model_str.py",
     "status": "pending"
   },
   {
@@ -180,7 +180,7 @@
     "branch": "feature/developer-1-facilities-hours",
     "commit_message": "feat(facilities-hours): add operatinghours model and schedule validation",
     "pr_title": "[DEVELOPER_1] Add OperatingHours model and schedule validation",
-    "test_command": "pytest tests/test_facilities_hours.py",
+    "test_command": "pytest tests/api/test_api_operating_hours.py",
     "status": "pending"
   },
   {
@@ -193,7 +193,7 @@
     "branch": "feature/developer-1-facilities-staff",
     "commit_message": "feat(facilities-staff): implement facilitystaff assignment and facility-level scoping",
     "pr_title": "[DEVELOPER_1] Implement FacilityStaff assignment and facility-level scoping",
-    "test_command": "pytest tests/test_facilities_scoping.py",
+    "test_command": "pytest tests/api/test_api_facility_staff.py",
     "status": "pending"
   },
   {
@@ -207,7 +207,7 @@
     "branch": "feature/developer-1-parking-zones",
     "commit_message": "feat(parking-zones): implement parkingzone model and viewset",
     "pr_title": "[DEVELOPER_1] Implement ParkingZone model and ViewSet",
-    "test_command": "pytest tests/test_parking_zones.py",
+    "test_command": "pytest tests/api/test_api_parking_zones.py",
     "status": "pending"
   },
   {
@@ -220,7 +220,7 @@
     "branch": "feature/developer-1-parking-slots",
     "commit_message": "feat(parking-slots): add parkingslot types (ev, accessible, compact, premium, motorcycle)",
     "pr_title": "[DEVELOPER_1] Add ParkingSlot types (EV, Accessible, Compact, Premium, Motorcycle)",
-    "test_command": "pytest tests/test_parking_slots.py",
+    "test_command": "pytest tests/unit/test_parking_slot_state_machine.py",
     "status": "pending"
   },
   {
@@ -233,7 +233,7 @@
     "branch": "feature/developer-1-parking-bulk-slots",
     "commit_message": "feat(parking-bulk-slots): add bulk slot generator endpoint for facility onboarding",
     "pr_title": "[DEVELOPER_1] Add bulk slot generator endpoint for facility onboarding",
-    "test_command": "pytest tests/test_parking_bulk_slots.py",
+    "test_command": "pytest tests/api/test_api_bulk_slot_generation.py",
     "status": "pending"
   },
   {
@@ -246,7 +246,7 @@
     "branch": "feature/developer-1-parking-rates",
     "commit_message": "feat(parking-rates): implement parkingrate hourly, daily max, and overtime pricing",
     "pr_title": "[DEVELOPER_1] Implement ParkingRate hourly, daily max, and overtime pricing",
-    "test_command": "pytest tests/test_parking_rates.py",
+    "test_command": "pytest tests/api/test_api_parking_rates.py",
     "status": "pending"
   },
   {
@@ -259,7 +259,7 @@
     "branch": "feature/developer-1-parking-maintenance",
     "commit_message": "feat(parking-maintenance): add maintenancerecord reporting and resolution workflow",
     "pr_title": "[DEVELOPER_1] Add MaintenanceRecord reporting and resolution workflow",
-    "test_command": "pytest tests/test_parking_maintenance.py",
+    "test_command": "pytest tests/api/test_api_maintenance_resolve.py",
     "status": "pending"
   },
   {
@@ -273,7 +273,7 @@
     "branch": "feature/developer-1-parking-ws-consumer",
     "commit_message": "feat(parking-ws-consumer): add django channels websocket consumer for real-time occupancy",
     "pr_title": "[DEVELOPER_1] Add Django Channels WebSocket consumer for real-time occupancy",
-    "test_command": "pytest tests/test_parking_ws.py",
+    "test_command": "pytest tests/api/test_api_slot_status_update.py",
     "status": "pending"
   },
   {
