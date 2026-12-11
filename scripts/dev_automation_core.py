@@ -196,11 +196,7 @@ def ensure_feature_branch(
         return
     run_cmd(["git", "checkout", base_branch], token_env_keys=token_env_keys)
     run_cmd(["git", "pull", "--ff-only", "origin", base_branch], check=False, token_env_keys=token_env_keys)
-    existing = run_cmd(["git", "branch", "--list", branch_name], token_env_keys=token_env_keys).stdout.strip()
-    if existing:
-        run_cmd(["git", "checkout", branch_name], token_env_keys=token_env_keys)
-    else:
-        run_cmd(["git", "checkout", "-b", branch_name], token_env_keys=token_env_keys)
+    run_cmd(["git", "checkout", "-B", branch_name, base_branch], token_env_keys=token_env_keys)
 
 
 def commit_and_push_task(
