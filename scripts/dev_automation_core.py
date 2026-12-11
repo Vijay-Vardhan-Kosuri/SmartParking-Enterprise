@@ -29,26 +29,35 @@ class AutomationConfig:
     dry_run: bool = False
     max_tasks: int = 1
     auto_merge: bool = True
+    no_wait: bool = False
+    allow_empty: bool = False
     git_name: str | None = None
     git_email: str | None = None
+    token_env_keys: tuple[str, ...] = ("GH_TOKEN", "GITHUB_TOKEN")
 
 
-def _get_pat() -> str:
-    return (os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or "").strip()
+def _get_pat(token_env_keys: tuple[str, ...] = ("GH_TOKEN", "GITHUB_TOKEN")) -> str:
+    for key in (*token_env_keys, "GH_TOKEN", "GITHUB_TOKEN"):
+        val = (os.environ.get(key) or "").strip()
+        if val:
+            return val
+    return ""
 
 
-def _build_env() -> dict[str, str]:
+def _build_env(token_env_keys: tuple[str, ...] = ("GH_TOKEN", "GITHUB_TOKEN")) -> dict[str, str]:
     env = os.environ.copy()
-    pat = _get_pat()
+    pat = _get_pat(token_env_keys)
     if pat:
         env.setdefault("GH_TOKEN", pat)
         env.setdefault("GITHUB_TOKEN", pat)
     return env
 
 
-def _git_auth_args(cmd: list[str]) -> list[str]:
+def _git_auth_args(
+    cmd: list[str], token_env_keys: tuple[str, ...] = ("GH_TOKEN", "GITHUB_TOKEN")
+) -> list[str]:
     """Inject in-memory HTTP basic auth header for git network commands when PAT is in env."""
-    pat = _get_pat()
+    pat = _get_pat(token_env_keys)
     if (
         pat
         and len(cmd) >= 2
@@ -72,12 +81,13 @@ def run_cmd(
     cwd: Path = ROOT,
     check: bool = True,
     capture: bool = True,
+    token_env_keys: tuple[str, ...] = ("GH_TOKEN", "GITHUB_TOKEN"),
 ) -> subprocess.CompletedProcess[str]:
-    effective_cmd = _git_auth_args(cmd)
+    effective_cmd = _git_auth_args(cmd, token_env_keys)
     return subprocess.run(
         effective_cmd,
         cwd=str(cwd),
-        env=_build_env(),
+        env=_build_env(token_env_keys),
         text=True,
         capture_output=capture,
         check=check,
@@ -95,10 +105,12 @@ def verify_prerequisites(config: AutomationConfig) -> dict[str, Any]:
     current_branch = branch_proc.stdout.strip() if branch_proc.returncode == 0 else "main"
 
     gh_available = shutil.which("gh") is not None
-    pat_present = bool(_get_pat())
+    pat_present = bool(_get_pat(config.token_env_keys))
     gh_authenticated = pat_present
     if gh_available and not gh_authenticated:
-        auth_proc = run_cmd(["gh", "auth", "status"], check=False)
+        auth_proc = run_cmd(
+            ["gh", "auth", "status"], check=False, token_env_keys=config.token_env_keys
+        )
         gh_authenticated = auth_proc.returncode == 0
 
     if not gh_authenticated and not config.dry_run:
@@ -172,16 +184,21 @@ def run_quality_gates(task: dict[str, Any], dry_run: bool) -> dict[str, bool]:
     return results
 
 
-def ensure_feature_branch(branch_name: str, base_branch: str, dry_run: bool) -> None:
+def ensure_feature_branch(
+    branch_name: str,
+    base_branch: str,
+    dry_run: bool,
+    token_env_keys: tuple[str, ...] = ("GH_TOKEN", "GITHUB_TOKEN"),
+) -> None:
     if dry_run:
         return
-    run_cmd(["git", "checkout", base_branch])
-    run_cmd(["git", "pull", "--ff-only", "origin", base_branch], check=False)
-    existing = run_cmd(["git", "branch", "--list", branch_name]).stdout.strip()
+    run_cmd(["git", "checkout", base_branch], token_env_keys=token_env_keys)
+    run_cmd(["git", "pull", "--ff-only", "origin", base_branch], check=False, token_env_keys=token_env_keys)
+    existing = run_cmd(["git", "branch", "--list", branch_name], token_env_keys=token_env_keys).stdout.strip()
     if existing:
-        run_cmd(["git", "checkout", branch_name])
+        run_cmd(["git", "checkout", branch_name], token_env_keys=token_env_keys)
     else:
-        run_cmd(["git", "checkout", "-b", branch_name])
+        run_cmd(["git", "checkout", "-b", branch_name], token_env_keys=token_env_keys)
 
 
 def commit_and_push_task(
@@ -269,22 +286,49 @@ def create_or_reuse_pr(task: dict[str, Any], base_branch: str, dry_run: bool) ->
 
 
 def wait_for_checks_and_merge(
-    branch_name: str, base_branch: str, auto_merge: bool, dry_run: bool
+    branch_name: str,
+    base_branch: str,
+    auto_merge: bool,
+    dry_run: bool,
+    no_wait: bool = False,
+    token_env_keys: tuple[str, ...] = ("GH_TOKEN", "GITHUB_TOKEN"),
 ) -> bool:
     if dry_run:
         return True
     if not auto_merge:
         return False
+    if no_wait:
+        merge = run_cmd(
+            ["gh", "pr", "merge", branch_name, "--squash", "--delete-branch"],
+            check=False,
+            token_env_keys=token_env_keys,
+        )
+        if merge.returncode == 0:
+            run_cmd(["git", "checkout", base_branch], token_env_keys=token_env_keys)
+            run_cmd(
+                ["git", "pull", "--ff-only", "origin", base_branch],
+                check=False,
+                token_env_keys=token_env_keys,
+            )
+            return True
+        return False
     for _ in range(36):
-        checks = run_cmd(["gh", "pr", "checks", branch_name], check=False)
+        checks = run_cmd(
+            ["gh", "pr", "checks", branch_name], check=False, token_env_keys=token_env_keys
+        )
         if checks.returncode == 0:
             merge = run_cmd(
                 ["gh", "pr", "merge", branch_name, "--squash", "--delete-branch"],
                 check=False,
+                token_env_keys=token_env_keys,
             )
             if merge.returncode == 0:
-                run_cmd(["git", "checkout", base_branch])
-                run_cmd(["git", "pull", "--ff-only", "origin", base_branch], check=False)
+                run_cmd(["git", "checkout", base_branch], token_env_keys=token_env_keys)
+                run_cmd(
+                    ["git", "pull", "--ff-only", "origin", base_branch],
+                    check=False,
+                    token_env_keys=token_env_keys,
+                )
                 return True
             return False
         if "\tfail\t" in (checks.stdout or ""):
@@ -307,8 +351,10 @@ def execute_developer_workflow(config: AutomationConfig) -> dict[str, Any]:
             )
 
         existing_pr = None
-        if not config.dry_run:
-            pr_lookup = run_cmd(
+        if not _get_pat(config.token_env_keys):
+            pass
+        if pr_lookup := (
+            run_cmd(
                 [
                     "gh",
                     "pr",
@@ -323,7 +369,11 @@ def execute_developer_workflow(config: AutomationConfig) -> dict[str, Any]:
                     "url",
                 ],
                 check=False,
+                token_env_keys=config.token_env_keys,
             )
+            if not config.dry_run
+            else None
+        ):
             if pr_lookup.returncode == 0 and pr_lookup.stdout.strip():
                 items = json.loads(pr_lookup.stdout)
                 if items:
@@ -333,7 +383,9 @@ def execute_developer_workflow(config: AutomationConfig) -> dict[str, Any]:
             pr_url = existing_pr
             gates = {"tests": True, "lint": True, "security": True}
         else:
-            ensure_feature_branch(branch, config.base_branch, config.dry_run)
+            ensure_feature_branch(
+                branch, config.base_branch, config.dry_run, token_env_keys=config.token_env_keys
+            )
             gates = run_quality_gates(task, config.dry_run)
             if not all(gates.values()):
                 executed.append({"task_id": task["id"], "status": "gates_failed", "gates": gates})
@@ -351,7 +403,14 @@ def execute_developer_workflow(config: AutomationConfig) -> dict[str, Any]:
                 create_or_reuse_pr(task, config.base_branch, config.dry_run) if committed else None
             )
         merged = (
-            wait_for_checks_and_merge(branch, config.base_branch, config.auto_merge, config.dry_run)
+            wait_for_checks_and_merge(
+                branch,
+                config.base_branch,
+                config.auto_merge,
+                config.dry_run,
+                no_wait=config.no_wait,
+                token_env_keys=config.token_env_keys,
+            )
             if pr_url
             else False
         )
