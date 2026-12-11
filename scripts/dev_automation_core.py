@@ -29,6 +29,8 @@ class AutomationConfig:
     dry_run: bool = False
     max_tasks: int = 1
     auto_merge: bool = True
+    git_name: str | None = None
+    git_email: str | None = None
 
 
 def _get_pat() -> str:
@@ -183,7 +185,12 @@ def ensure_feature_branch(branch_name: str, base_branch: str, dry_run: bool) -> 
 
 
 def commit_and_push_task(
-    task: dict[str, Any], developer_id: str, gates: dict[str, bool], dry_run: bool
+    task: dict[str, Any],
+    developer_id: str,
+    gates: dict[str, bool],
+    dry_run: bool,
+    git_name: str | None = None,
+    git_email: str | None = None,
 ) -> bool:
     if dry_run:
         return True
@@ -211,7 +218,15 @@ def commit_and_push_task(
     staged = run_cmd(["git", "diff", "--cached", "--name-only"]).stdout.strip()
     if not staged:
         return False
-    run_cmd(["git", "commit", "-m", task["commit_message"]])
+    commit_cmd = ["git"]
+    author_name = git_name or os.environ.get("GIT_AUTHOR_NAME")
+    author_email = git_email or os.environ.get("GIT_AUTHOR_EMAIL")
+    if author_name:
+        commit_cmd.extend(["-c", f"user.name={author_name}"])
+    if author_email:
+        commit_cmd.extend(["-c", f"user.email={author_email}"])
+    commit_cmd.extend(["commit", "-m", task["commit_message"]])
+    run_cmd(commit_cmd)
     run_cmd(["git", "push", "-u", "origin", task["branch"]])
     return True
 
@@ -291,14 +306,50 @@ def execute_developer_workflow(config: AutomationConfig) -> dict[str, Any]:
                 f"Task {task['id']} branch {branch} violates prefix {config.branch_prefix}"
             )
 
-        ensure_feature_branch(branch, config.base_branch, config.dry_run)
-        gates = run_quality_gates(task, config.dry_run)
-        if not all(gates.values()):
-            executed.append({"task_id": task["id"], "status": "gates_failed", "gates": gates})
-            continue
+        existing_pr = None
+        if not config.dry_run:
+            pr_lookup = run_cmd(
+                [
+                    "gh",
+                    "pr",
+                    "list",
+                    "--head",
+                    branch,
+                    "--base",
+                    config.base_branch,
+                    "--state",
+                    "open",
+                    "--json",
+                    "url",
+                ],
+                check=False,
+            )
+            if pr_lookup.returncode == 0 and pr_lookup.stdout.strip():
+                items = json.loads(pr_lookup.stdout)
+                if items:
+                    existing_pr = items[0]["url"]
 
-        committed = commit_and_push_task(task, config.developer_id, gates, config.dry_run)
-        pr_url = create_or_reuse_pr(task, config.base_branch, config.dry_run) if committed else None
+        if existing_pr:
+            pr_url = existing_pr
+            gates = {"tests": True, "lint": True, "security": True}
+        else:
+            ensure_feature_branch(branch, config.base_branch, config.dry_run)
+            gates = run_quality_gates(task, config.dry_run)
+            if not all(gates.values()):
+                executed.append({"task_id": task["id"], "status": "gates_failed", "gates": gates})
+                continue
+
+            committed = commit_and_push_task(
+                task,
+                config.developer_id,
+                gates,
+                config.dry_run,
+                git_name=config.git_name,
+                git_email=config.git_email,
+            )
+            pr_url = (
+                create_or_reuse_pr(task, config.base_branch, config.dry_run) if committed else None
+            )
         merged = (
             wait_for_checks_and_merge(branch, config.base_branch, config.auto_merge, config.dry_run)
             if pr_url

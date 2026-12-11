@@ -20,6 +20,8 @@ def main() -> None:
     parser.add_argument("--dry-run", action="store_true", help="Validate without committing or pushing")
     parser.add_argument("--max-tasks", type=int, default=1, help="Number of pending tasks to process")
     parser.add_argument("--no-merge", action="store_true", help="Create PRs without waiting/merging")
+    parser.add_argument("--git-name", default=None, help="Git author/committer name override")
+    parser.add_argument("--git-email", default=None, help="Git author/committer email override")
     args = parser.parse_args()
 
     config = AutomationConfig(
@@ -30,6 +32,8 @@ def main() -> None:
         dry_run=args.dry_run,
         max_tasks=args.max_tasks,
         auto_merge=not args.no_merge,
+        git_name=args.git_name,
+        git_email=args.git_email,
     )
     report = execute_developer_workflow(config)
     print(json.dumps(report, indent=2))
